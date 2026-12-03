@@ -1,9 +1,9 @@
 
 import Image from "next/image";
 
-import Rectangle1 from "@/assets/home/Rectangle_1.png";
-import Rectangle2 from "@/assets/home/Rectangle_2.png";
-import Rectangle3 from "@/assets/home/Rectangle_3.png";
+import Rectangle1 from "@/assets/home/Rectangle_1.webp";
+import Rectangle2 from "@/assets/home/Rectangle_2.webp";
+import Rectangle3 from "@/assets/home/Rectangle_3.webp";
 
 export default function Welcome() {
   return (
