@@ -43,13 +43,13 @@ export default function Footer() {
       className="relative overflow-hidden bg-cover bg-center bg-no-repeat text-white"
       style={{ backgroundImage: `url(${footerBg.src})` }}
     >
-      {/* Dark overlay */}
+      
       <div className="absolute inset-0 bg-black/75" />
 
-      {/* Main footer content */}
+   
       <div className="relative mx-auto grid max-w-6xl grid-cols-1 gap-10 px-6 py-12 md:grid-cols-3 md:gap-12 md:py-14">
 
-        {/* Location and opening hours */}
+     
         <div className="flex flex-col items-center text-center md:items-start md:text-left">
 
           <Image
@@ -81,7 +81,7 @@ export default function Footer() {
           </p>
         </div>
 
-        {/* News - desktop only */}
+    
         <div className="hidden md:block">
 
           <h2 className="mb-7 text-sm font-bold uppercase text-[var(--color-primary)]">
@@ -115,7 +115,7 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Recent posts - desktop only */}
+      
         <div className="hidden md:block">
 
           <h2 className="mb-7 text-sm font-bold uppercase text-[var(--color-primary)]">
@@ -150,17 +150,17 @@ export default function Footer() {
 
       </div>
 
-      {/* Bottom footer */}
+    
       <div className="relative border-t border-white/10">
 
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-7 px-6 py-8 text-center md:flex-row md:gap-6">
 
-          {/* Left: All rights reserved */}
+       
           <p className="order-2 text-xs text-white/60 md:order-1">
             Night Club - All Rights Reserved
           </p>
 
-          {/* Center: Social media */}
+    
           <div className="order-1 flex flex-col items-center gap-3 md:order-2">
 
             <p className="text-sm font-medium">
@@ -170,7 +170,7 @@ export default function Footer() {
            
 <div className="flex items-center gap-3">
 
-  {/* Facebook */}
+
   <a
     href="#"
     aria-label="Facebook"
@@ -179,7 +179,7 @@ export default function Footer() {
     <span className="text-xl font-bold">f</span>
   </a>
 
-  {/* Snapchat */}
+ 
   <a
     href="#"
     aria-label="Snapchat"
@@ -196,7 +196,7 @@ export default function Footer() {
     </svg>
   </a>
 
-  {/* Instagram */}
+
   <a
     href="#"
     aria-label="Instagram"
@@ -221,7 +221,7 @@ export default function Footer() {
 
           </div>
 
-          {/* Right: Copyright */}
+         
           <p className="order-3 text-xs text-white/60">
             Copyright © NightClub
           </p>

@@ -11,7 +11,7 @@ const API_URL = "https://backend-eksamen-mp-vv.onrender.com";
 export default function FeaturedEventsClient({ events, error }) {
   const [activeIndex, setActiveIndex] = useState(0);
 
-  // Format event date and time
+
   function formatEventDate(dateString) {
     const date = new Date(dateString);
 
@@ -30,12 +30,12 @@ export default function FeaturedEventsClient({ events, error }) {
     return `${dateFormatted} - ${timeFormatted}`;
   }
 
-  // Move to selected event
+
   function handleSlide(index) {
     setActiveIndex(index);
   }
 
-  // Render event card
+
   function renderEventCard(event) {
     const imageUrl = event.asset?.url
       ? event.asset.url.startsWith("http")
@@ -48,7 +48,7 @@ export default function FeaturedEventsClient({ events, error }) {
         key={event.id}
         className="w-full min-w-0 overflow-hidden"
       >
-        {/* Event image */}
+  
         <Link
           href={`/events/${event.slug}`}
           aria-label={`View ${event.title}`}
@@ -67,7 +67,7 @@ export default function FeaturedEventsClient({ events, error }) {
           )}
         </Link>
 
-        {/* Event information bar */}
+      
         <Link
           href={`/booking?eventId=${event.id}`}
           className="flex min-h-[35px] items-center justify-between gap-2 bg-[var(--color-primary)] px-3 py-2 text-[11px] text-[var(--color-white)] sm:min-h-[25px] sm:py-1 sm:text-[10px]"
@@ -88,13 +88,13 @@ export default function FeaturedEventsClient({ events, error }) {
     <section className="bg-[var(--color-black)] px-5 py-10 sm:px-8 sm:py-8">
       <div className="mx-auto max-w-[1060px]">
 
-        {/* Section heading */}
+     
         <div className="mb-7 flex flex-col items-center sm:mb-8">
           <h2 className="text-center text-2xl font-semibold tracking-[0.08em] text-[var(--color-white)] sm:text-xl">
             FEATURED EVENTS
           </h2>
 
-          {/* Decorative line */}
+    
           <Image
             src={bottomLine}
             alt=""
@@ -103,17 +103,17 @@ export default function FeaturedEventsClient({ events, error }) {
           />
         </div>
 
-        {/* Error state */}
+
         {error && (
           <p className="py-8 text-center text-sm text-[var(--color-white)]">
             Could not load events.
           </p>
         )}
 
-        {/* Events */}
+     
         {!error && events.length > 0 && (
           <>
-            {/* Mobile carousel */}
+          
             <div className="overflow-hidden sm:hidden">
               <div
                 className="flex transition-transform duration-500 ease-in-out"
@@ -132,12 +132,12 @@ export default function FeaturedEventsClient({ events, error }) {
               </div>
             </div>
 
-            {/* Desktop grid */}
+          
             <div className="hidden grid-cols-2 gap-3 sm:grid">
               {events.map((event) => renderEventCard(event))}
             </div>
 
-            {/* Mobile carousel indicators */}
+        
             {events.length > 1 && (
               <div className="mt-6 flex justify-center gap-2 sm:hidden">
                 {events.map((event, index) => (
@@ -159,7 +159,7 @@ export default function FeaturedEventsClient({ events, error }) {
           </>
         )}
 
-        {/* Empty state */}
+  
         {!error && events.length === 0 && (
           <p className="py-8 text-center text-sm text-[var(--color-white)]">
             No featured events available.

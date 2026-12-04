@@ -254,12 +254,12 @@ export default function MusicPlayer() {
     <section className="bg-black px-5 pb-12 pt-9 text-white sm:px-8 sm:pb-20 sm:pt-14">
       <div className="mx-auto max-w-[1200px]">
 
-        {/* Heading */}
+     
         <h2 className="mb-8 text-center text-[12px] font-medium tracking-[0.12em] sm:mb-12 sm:text-[17px]">
           NIGHT CLUB TRACK
         </h2>
 
-        {/* Audio */}
+     
         <audio
           ref={audioRef}
           src={currentTrack.audio || undefined}
@@ -269,10 +269,10 @@ export default function MusicPlayer() {
           preload="metadata"
         />
 
-        {/* Desktop player */}
+    
         <div className="mx-auto hidden max-w-[1000px] grid-cols-[150px_1fr] items-center gap-6 sm:grid">
 
-          {/* Cover image */}
+        
           <div className="relative aspect-square overflow-hidden">
             <Image
               src={currentTrack.image}
@@ -283,14 +283,14 @@ export default function MusicPlayer() {
             />
           </div>
 
-          {/* Controls */}
+        
           <div className="flex min-w-0 flex-col justify-center">
 
             <p className="mb-5 text-[11px] font-medium">
               {currentTrack.title}
             </p>
 
-            {/* Progress */}
+           
             <input
               type="range"
               min="0"
@@ -306,7 +306,7 @@ export default function MusicPlayer() {
               {formatTime(currentTime)} / {formatTime(duration)}
             </div>
 
-            {/* Controls and volume */}
+          
             <div className="mt-5 flex items-center justify-between">
 
               <div className="flex items-center gap-5">
@@ -351,7 +351,6 @@ export default function MusicPlayer() {
                 </button>
               </div>
 
-              {/* Volume */}
               <div className="flex items-center gap-3">
                 <span className="h-4 w-4">
                   <VolumeIcon />
@@ -372,14 +371,14 @@ export default function MusicPlayer() {
           </div>
         </div>
 
-        {/* Mobile player controls */}
+       
         <div className="mx-auto max-w-[360px] sm:hidden">
 
           <p className="mb-5 text-center text-[8px] font-medium">
             {currentTrack.title}
           </p>
 
-          {/* Progress */}
+     
           <input
             type="range"
             min="0"
@@ -395,7 +394,7 @@ export default function MusicPlayer() {
             {formatTime(currentTime)} / {formatTime(duration)}
           </div>
 
-          {/* Playback controls */}
+         
           <div className="mt-5 flex items-center justify-center gap-4">
 
             <button
@@ -437,7 +436,7 @@ export default function MusicPlayer() {
             </button>
           </div>
 
-          {/* Volume */}
+     
           <div className="mt-4 flex items-center justify-center gap-2">
             <span className="h-4 w-4">
               <VolumeIcon />
@@ -456,7 +455,7 @@ export default function MusicPlayer() {
           </div>
         </div>
 
-        {/* Mobile main image */}
+ 
         <div className="relative mx-auto mt-6 aspect-[1.35/1] w-full max-w-[360px] overflow-hidden sm:hidden">
 
           <Image
@@ -467,12 +466,12 @@ export default function MusicPlayer() {
             className="object-cover"
           />
 
-          {/* Pink corners */}
+        
           <div className="absolute left-0 top-0 h-5 w-5 bg-[var(--color-primary)] [clip-path:polygon(0_0,100%_0,0_100%)]" />
 
           <div className="absolute bottom-0 right-0 h-8 w-8 bg-[var(--color-primary)] [clip-path:polygon(100%_0,100%_100%,0_100%)]" />
 
-          {/* Play button */}
+        
           <button
             type="button"
             onClick={() => setIsPlaying((previous) => !previous)}
@@ -484,13 +483,13 @@ export default function MusicPlayer() {
             </span>
           </button>
 
-          {/* Image title */}
+        
           <div className="absolute bottom-0 left-0 right-0 bg-black/75 px-3 py-2 text-center text-[7px] uppercase">
             {currentTrack.title}
           </div>
         </div>
 
-        {/* Mobile navigation arrows */}
+      
         <div className="mt-6 flex items-center justify-center gap-3 sm:hidden">
 
           <button
@@ -512,10 +511,10 @@ export default function MusicPlayer() {
           </button>
         </div>
 
-        {/* Desktop gallery */}
+      
         <div className="mx-auto mt-12 hidden max-w-[1100px] items-center gap-5 sm:flex">
 
-          {/* Previous arrow */}
+   
           <button
             type="button"
             onClick={playPrevious}
@@ -525,7 +524,7 @@ export default function MusicPlayer() {
             <ArrowLeft />
           </button>
 
-          {/* Five images in one row */}
+
           <div className="grid min-w-0 flex-1 grid-cols-5 gap-4">
 
             {tracks.map((track, index) => (
@@ -574,7 +573,7 @@ export default function MusicPlayer() {
 
           </div>
 
-          {/* Next arrow */}
+        
           <button
             type="button"
             onClick={playNext}

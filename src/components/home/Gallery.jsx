@@ -35,18 +35,18 @@ export default async function Gallery() {
   return (
     <section className="w-full overflow-hidden bg-[var(--color-black)] px-0 pb-0 sm:pb-12">
 
-      {/* Gallery heading */}
+  
       <div className="flex h-[105px] flex-col items-center pt-1 sm:justify-center sm:pt-0">
         <h2 className="text-center text-[24px] font-semibold leading-[24px] tracking-[0.08em] text-[var(--color-white)] sm:text-[18px] sm:leading-tight">
 
-          {/* Mobile heading */}
+       
           <span className="block sm:hidden">
             NIGHT CLUB
             <br />
             GALLERY
           </span>
 
-          {/* Desktop heading */}
+         
           <span className="hidden sm:block">
             NIGHT CLUB GALLERY
           </span>
@@ -61,7 +61,7 @@ export default async function Gallery() {
         />
       </div>
 
-      {/* Full bleed gallery images */}
+     
       <div className="grid w-full grid-cols-1 gap-0 sm:auto-rows-[128px] sm:grid-cols-12">
 
         {photos.map((photo, index) => (

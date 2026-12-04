@@ -70,13 +70,13 @@ export default function LatestVideo() {
   return (
     <section className="bg-black px-5 py-12 text-white sm:px-8 sm:py-16">
       <div className="mx-auto max-w-5xl">
-        {/* Heading */}
+     
         <div className="mb-7 flex flex-col items-center sm:mb-10">
           <h2 className="text-center text-[14px] font-medium tracking-[0.12em] sm:text-[20px]">
             LATEST VIDEO
           </h2>
 
-          {/* Pink decorative image */}
+     
           <Image
             src={bottomLine}
             alt=""
@@ -84,12 +84,12 @@ export default function LatestVideo() {
           />
         </div>
 
-        {/* Video player */}
+      
         <div className="relative mx-auto w-full max-w-[850px]">
-          {/* Pink top-left corner */}
+         
           <div className="absolute left-0 top-0 z-10 h-8 w-8 bg-[var(--color-primary)] [clip-path:polygon(0_0,100%_0,0_100%)] sm:h-12 sm:w-12" />
 
-          {/* Video */}
+      
           <video
             key={currentVideo.id}
             ref={videoRef}
@@ -103,13 +103,13 @@ export default function LatestVideo() {
             Din browser understøtter ikke videoafspilning.
           </video>
 
-          {/* Pink bottom-right corner */}
+       
           <div className="absolute bottom-0 right-0 z-10 h-8 w-8 bg-[var(--color-primary)] [clip-path:polygon(100%_0,100%_100%,0_100%)] sm:h-12 sm:w-12" />
         </div>
 
-        {/* Navigation */}
+  
         <div className="mt-5 flex items-center justify-center gap-3 sm:mt-7 sm:gap-4">
-          {/* Previous button */}
+         
           <button
             type="button"
             onClick={() => changeVideo(-1)}
@@ -121,12 +121,12 @@ export default function LatestVideo() {
             </span>
           </button>
 
-          {/* Video position */}
+    
           <span className="text-[9px] tracking-wider sm:text-[11px]">
             {currentVideoIndex + 1} / {videos.length}
           </span>
 
-          {/* Next button */}
+      
           <button
             type="button"
             onClick={() => changeVideo(1)}

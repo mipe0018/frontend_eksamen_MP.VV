@@ -16,7 +16,7 @@ export default function Home() {
     <main>
       <Hero />
 
-      {/* Navigation under Hero */}
+   
       <Header home />
 
       <Welcome />
@@ -26,10 +26,10 @@ export default function Home() {
       <LatestVideo />
       <Testimonials />
 
-      {/* Mobile only */}
+  
       <RecentBlog />
 
-      {/* Mobile and desktop */}
+     
       <Newsletter />
     </main>
   );

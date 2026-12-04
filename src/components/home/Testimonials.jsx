@@ -82,10 +82,10 @@ export default function Testimonials() {
       className="relative overflow-hidden bg-cover bg-center bg-no-repeat px-5 py-14 text-white sm:px-8 sm:py-16"
       style={{ backgroundImage: `url(${footerBg.src})` }}
     >
-      {/* Dark overlay */}
+    
       <div className="absolute inset-0 bg-black/80" />
 
-      {/* Testimonial content */}
+    
       <div className="relative z-10 mx-auto flex min-h-[420px] max-w-4xl flex-col items-center justify-center text-center sm:min-h-[340px]">
 
         {loading && (
@@ -108,7 +108,7 @@ export default function Testimonials() {
 
         {!loading && !error && currentTestimonial && (
           <>
-            {/* Customer portrait */}
+    
             <img
               src={`${baseUrl}${currentTestimonial.asset.url}`}
               alt={currentTestimonial.asset.alt}
@@ -117,17 +117,17 @@ export default function Testimonials() {
               className="mb-4 h-[152px] w-[152px] object-cover sm:mb-4 sm:h-[106px] sm:w-[106px]"
             />
 
-            {/* Customer name */}
+           
             <h2 className="mb-3 text-base font-medium uppercase tracking-[0.08em] sm:mb-2 sm:text-sm">
               {currentTestimonial.name}
             </h2>
 
-            {/* Testimonial text */}
+           
             <p className="mb-7 max-w-[550px] text-sm leading-[1.8] text-white/90 sm:mb-4 sm:text-[11px] sm:leading-[1.8]">
               {currentTestimonial.content}
             </p>
 
-            {/* Social media links */}
+           
             <div className="mb-8 flex items-center justify-center gap-4 sm:mb-7 sm:gap-3">
               {currentTestimonial.facebook && (
                 <a
@@ -153,7 +153,7 @@ export default function Testimonials() {
                 </a>
               )}
 
-              {/* Snapchat icon */}
+            
               <span
                 aria-label="Snapchat"
                 className="flex h-9 w-9 items-center justify-center border border-white text-white sm:h-6 sm:w-6"
@@ -162,7 +162,7 @@ export default function Testimonials() {
               </span>
             </div>
 
-            {/* Slideshow indicators */}
+    
             <div
               className="flex items-center justify-center gap-2"
               aria-label="Choose testimonial"

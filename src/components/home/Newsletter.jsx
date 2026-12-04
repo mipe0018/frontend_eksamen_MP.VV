@@ -62,12 +62,12 @@ export default function Newsletter() {
     <section className="w-full bg-black px-5 py-8 text-white sm:px-8 sm:py-16">
       <div className="mx-auto max-w-[390px] text-center md:max-w-[760px]">
 
-        {/* Heading */}
+   
         <h2 className="text-[15px] font-medium uppercase leading-tight tracking-wide md:text-[20px]">
           Want the latest night club news
         </h2>
 
-        {/* Description */}
+      
         <p className="mx-auto mt-6 max-w-[290px] text-[16px] font-medium leading-[1.5] md:mt-4 md:max-w-none md:text-[17px]">
           Subscribe to our newsletter
           <br className="md:hidden" />
@@ -78,12 +78,12 @@ export default function Newsletter() {
           </span>
         </p>
 
-        {/* Newsletter form */}
+      
         <form
           onSubmit={handleSubmit}
           className="mt-8 flex flex-col items-center gap-4 md:mx-auto md:mt-10 md:max-w-[650px] md:flex-row md:gap-6"
         >
-          {/* Email input */}
+      
           <label htmlFor="newsletter-email" className="sr-only">
             Enter Your Email
           </label>
@@ -101,7 +101,7 @@ export default function Newsletter() {
             className="w-full border-0 border-b border-white bg-transparent px-4 py-3 text-center text-[15px] font-medium text-white outline-none placeholder:text-white focus:border-[var(--color-primary)] disabled:opacity-50 md:flex-1 md:px-3 md:py-3 md:text-left md:text-[15px]"
           />
 
-          {/* Subscribe button */}
+       
           <button
             type="submit"
             disabled={status === "loading"}
@@ -111,7 +111,7 @@ export default function Newsletter() {
           </button>
         </form>
 
-        {/* Feedback */}
+    
         {message && (
           <p
             role="status"

@@ -13,7 +13,7 @@ export default function Hero() {
   return (
     <section className="relative flex min-h-[420px] w-full items-center justify-center overflow-hidden md:min-h-[600px]">
 
-      {/* Hero background */}
+   
       <Image
         src={heroBackground}
         alt=""
@@ -23,16 +23,16 @@ export default function Hero() {
         className="object-cover object-center"
       />
 
-      {/* Dark overlay */}
+   
       <div
         className="absolute inset-0 bg-[var(--color-black)]/40"
         aria-hidden="true"
       />
 
-      {/* Hero content */}
+  
       <div className="relative z-10 flex flex-col items-center px-4 text-center">
 
-        {/* Hero logo */}
+   
         <motion.div
           initial={{ opacity: 0, y: 25 }}
           animate={{ opacity: 1, y: 0 }}
@@ -49,7 +49,7 @@ export default function Hero() {
           />
         </motion.div>
 
-        {/* Slogan */}
+    
         <motion.p
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
@@ -59,7 +59,7 @@ export default function Hero() {
           HAVE A GOOD TIME
         </motion.p>
 
-        {/* Decorative line below slogan */}
+       
         <motion.div
           initial={{ opacity: 0, scaleX: 0.7 }}
           animate={{ opacity: 1, scaleX: 1 }}
@@ -75,7 +75,7 @@ export default function Hero() {
           />
         </motion.div>
 
-        {/* CTA buttons */}
+  
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -83,7 +83,6 @@ export default function Hero() {
           className="flex flex-col gap-3 sm:flex-row"
         >
 
-          {/* View Events */}
           <motion.div
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.97 }}
@@ -96,7 +95,7 @@ export default function Hero() {
             </Link>
           </motion.div>
 
-          {/* Book Table - pink to purple gradient */}
+         
           <motion.div
             whileHover={{
               scale: 1.05,

@@ -7,12 +7,12 @@ import Link from "next/link";
 const EVENTS_PER_PAGE = 3;
 const API_URL = "https://backend-eksamen-mp-vv.onrender.com";
 
-// === EVENT LIST ===
+
 export default function EventList({ events = [] }) {
   const [currentPage, setCurrentPage] = useState(1);
   const isInitialRender = useRef(true);
 
-  // === SCROLL TO HEADER ===
+
   useEffect(() => {
     if (isInitialRender.current) {
       isInitialRender.current = false;
@@ -34,12 +34,12 @@ export default function EventList({ events = [] }) {
     }
   }, [currentPage]);
 
-  // === HANDLE PAGE CHANGE ===
+ 
   function handlePageChange(page) {
     setCurrentPage(page);
   }
 
-  // === PAGINATION ===
+
   const totalPages = Math.ceil(events.length / EVENTS_PER_PAGE);
   const startIndex = (currentPage - 1) * EVENTS_PER_PAGE;
 
@@ -48,7 +48,7 @@ export default function EventList({ events = [] }) {
     startIndex + EVENTS_PER_PAGE
   );
 
-  // === DATE AND TIME FORMATTING ===
+
   function formatEventDateTime(date) {
     if (!date) return "";
 
@@ -65,7 +65,7 @@ export default function EventList({ events = [] }) {
     }).format(eventDate);
   }
 
-  // === RETURN EVENT LIST ===
+
   return (
     <section className="w-full">
       <div className="w-full">
@@ -83,7 +83,7 @@ export default function EventList({ events = [] }) {
                   : ""
               }`}
             >
-              {/* === EVENT IMAGE === */}
+          
               <div className="relative aspect-[960/530] w-full min-[800px]:w-1/2">
                 {imageUrl ? (
                   <Image
@@ -104,7 +104,7 @@ export default function EventList({ events = [] }) {
                 )}
               </div>
 
-              {/* === EVENT INFORMATION === */}
+            
               <div className="flex w-full flex-col justify-between bg-black px-[15px] py-8 text-white min-[800px]:w-1/2 min-[800px]:px-10 min-[800px]:py-7">
                 <div>
                   <h2 className="mb-3 text-base font-bold uppercase leading-tight">
@@ -130,7 +130,7 @@ export default function EventList({ events = [] }) {
                   </p>
                 </div>
 
-                {/* === READ MORE BUTTON === */}
+            
                 <div className="mt-8 flex justify-center min-[800px]:justify-end min-[800px]:pr-4">
                   <Link
                     href={`/events/${event.slug}`}
@@ -145,13 +145,13 @@ export default function EventList({ events = [] }) {
         })}
       </div>
 
-      {/* === PAGINATION === */}
+
       {totalPages > 1 && (
         <nav
           aria-label="Event pages"
           className="flex min-h-[130px] w-full items-center justify-center gap-6 bg-black text-white"
         >
-          {/* === PREVIOUS BUTTON === */}
+          
           {currentPage > 1 && (
             <button
               onClick={() => handlePageChange(currentPage - 1)}
@@ -161,7 +161,7 @@ export default function EventList({ events = [] }) {
             </button>
           )}
 
-          {/* === PAGE NUMBERS === */}
+      
           {Array.from({ length: totalPages }, (_, index) => (
             <button
               key={index}
@@ -179,7 +179,7 @@ export default function EventList({ events = [] }) {
             </button>
           ))}
 
-          {/* === NEXT BUTTON === */}
+      
           {currentPage < totalPages && (
             <button
               onClick={() => handlePageChange(currentPage + 1)}
