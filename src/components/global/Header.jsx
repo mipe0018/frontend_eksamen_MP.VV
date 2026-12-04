@@ -1,24 +1,16 @@
-
 "use client";
 
-// ========================================
-// 1. IMPORTS
-// ========================================
-
+// === IMPORTS ===
 import { useEffect, useState } from "react";
 
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 
-// Billeder til logo og navigation.
 import logo from "../../assets/header/Logo.webp";
 import bottomLine from "../../assets/header/bottom_line2.webp";
 
-// ========================================
-// 2. NAVIGATIONSLINKS
-// ========================================
-
+// === NAVIGATION LINKS ===
 const links = [
   { name: "Home", href: "/" },
   { name: "Events", href: "/events" },
@@ -26,24 +18,15 @@ const links = [
   { name: "Contact Us", href: "/contact" },
 ];
 
-// ========================================
-// 3. HEADER COMPONENT
-// ========================================
-
+// === HEADER COMPONENT ===
 export default function Header({ home = false }) {
   const pathname = usePathname();
-
-  // State til mobilmenuen.
   const [open, setOpen] = useState(false);
 
-  // ========================================
-  // 4. MOBILMENU FUNKTIONALITET
-  // ========================================
-
+  // === MOBILE MENU FUNCTIONALITY ===
   useEffect(() => {
     if (!open) return;
 
-    // Luk menuen med Escape.
     const handleEscape = (event) => {
       if (event.key === "Escape") {
         setOpen(false);
@@ -52,57 +35,40 @@ export default function Header({ home = false }) {
 
     document.addEventListener("keydown", handleEscape);
 
-    // Forhindrer scrolling bag mobilmenuen.
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
-    // Cleanup.
     return () => {
       document.removeEventListener("keydown", handleEscape);
       document.body.style.overflow = previousOverflow;
     };
   }, [open]);
 
-  // ========================================
-  // 5. SKJUL GLOBAL HEADER PÅ FORSIDEN
-  // ========================================
-
-  // Den globale Header i layout.jsx skal ikke vises
-  // på forsiden. Her placeres Header i stedet efter Hero.
+  // === HIDE GLOBAL HEADER ON HOMEPAGE ===
   if (pathname === "/" && !home) {
     return null;
   }
 
-  // ========================================
-  // 6. HEADER
-  // ========================================
-
+  // === RETURN HEADER ===
   return (
     <header className="relative w-full border-y border-[var(--color-primary)] bg-black text-white">
-
-      {/* Dekorativt hjørne øverst til venstre. */}
+      {/* === DECORATIVE CORNERS === */}
       <span
         aria-hidden="true"
         className="pointer-events-none absolute top-0 left-0 h-10 w-10 bg-[var(--color-primary)] [clip-path:polygon(0_0,100%_0,0_100%)]"
       />
 
-      {/* Dekorativt hjørne nederst til højre. */}
       <span
         aria-hidden="true"
         className="pointer-events-none absolute right-0 bottom-0 h-10 w-10 bg-[var(--color-primary)] [clip-path:polygon(100%_0,100%_100%,0_100%)]"
       />
 
-      {/* ========================================
-          7. HEADER NAVIGATION
-      ======================================== */}
-
+      {/* === HEADER NAVIGATION === */}
       <nav
         aria-label="Main navigation"
         className="container-content relative z-10 flex items-center justify-between gap-8 py-5 max-[700px]:px-10"
       >
-
-        {/* LOGO */}
-
+        {/* === LOGO === */}
         <Link
           href="/"
           aria-label="Go to homepage"
@@ -116,10 +82,7 @@ export default function Header({ home = false }) {
           />
         </Link>
 
-        {/* ========================================
-            8. DESKTOP NAVIGATION
-        ======================================== */}
-
+        {/* === DESKTOP NAVIGATION === */}
         <ul className="ml-auto flex items-center gap-8 max-[700px]:hidden">
           {links.map((link) => (
             <li key={link.href}>
@@ -129,7 +92,6 @@ export default function Header({ home = false }) {
               >
                 {link.name}
 
-                {/* Dekorativ linje ved hover og tastaturfokus. */}
                 <Image
                   src={bottomLine}
                   alt=""
@@ -141,10 +103,7 @@ export default function Header({ home = false }) {
           ))}
         </ul>
 
-        {/* ========================================
-            9. BURGERKNAP
-        ======================================== */}
-
+        {/* === BURGER BUTTON === */}
         <button
           type="button"
           className="ml-auto hidden cursor-pointer text-3xl leading-none max-[700px]:block"
@@ -157,19 +116,14 @@ export default function Header({ home = false }) {
         </button>
       </nav>
 
-      {/* ========================================
-          10. MOBILMENU
-      ======================================== */}
-
+      {/* === MOBILE MENU === */}
       {open && (
         <aside
           id="mobile-menu"
           aria-label="Mobile menu"
           className="fixed inset-0 z-50 flex flex-col bg-black/50 text-white backdrop-blur-sm min-[701px]:hidden"
         >
-
-          {/* LUK-KNAP */}
-
+          {/* === CLOSE BUTTON === */}
           <button
             type="button"
             aria-label="Close menu"
@@ -179,8 +133,7 @@ export default function Header({ home = false }) {
             ×
           </button>
 
-          {/* MOBIL NAVIGATION */}
-
+          {/* === MOBILE NAVIGATION === */}
           <nav
             aria-label="Mobile navigation"
             className="flex flex-1 items-center justify-center"

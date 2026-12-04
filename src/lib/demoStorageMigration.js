@@ -1,5 +1,4 @@
 // === DEMO STORAGE MIGRATION ===
-// Older browser reservations are copied once to the new project keys.
 export function migrateDemoStorage() {
   if (typeof window === "undefined") return;
 

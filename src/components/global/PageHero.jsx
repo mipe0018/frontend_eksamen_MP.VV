@@ -1,8 +1,6 @@
-
 import Image from "next/image";
 
 import footerbg from "../../assets/footer/footerbg.webp";
-
 import bottomLine from "../../assets/header/bottom_line.webp";
 
 export default function PageHero({ title, showLine = false }) {
@@ -11,10 +9,8 @@ export default function PageHero({ title, showLine = false }) {
       className="relative flex min-h-[clamp(10rem,20vh,16rem)] items-center justify-center bg-cover bg-center bg-no-repeat"
       style={{ backgroundImage: `url(${footerbg.src})` }}
     >
-      {/* Mørkt overlay */}
       <div className="absolute inset-0 bg-black/75" />
 
-      {/* Overskrift og dekorativ streg */}
       <div className="relative z-10 flex flex-col items-center">
         <h1 className="page-hero-title text-center uppercase text-white">
           {title}

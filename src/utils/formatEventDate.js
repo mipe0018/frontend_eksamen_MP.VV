@@ -1,4 +1,3 @@
-// === FORMAT EVENT DATE ===
 
 export function formatEventDate(date) {
   return new Date(date).toLocaleDateString("en-GB", {
@@ -9,7 +8,6 @@ export function formatEventDate(date) {
   });
 }
 
-// === FORMAT EVENT TIME ===
 
 export function formatEventTime(date) {
   return new Date(date).toLocaleTimeString("en-GB", {

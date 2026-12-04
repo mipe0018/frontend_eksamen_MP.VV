@@ -18,7 +18,7 @@ export default function EventBookingCard({ event }) {
       </h2>
 
       <dl className="space-y-5">
-        {/* === PRICE === */}
+
         <div className="flex items-center justify-between gap-4">
           <dt className="text-xs uppercase tracking-wide text-gray-400">
             Price
@@ -29,7 +29,7 @@ export default function EventBookingCard({ event }) {
           </dd>
         </div>
 
-        {/* === AGE LIMIT === */}
+
         <div className="flex items-center justify-between gap-4">
           <dt className="text-xs uppercase tracking-wide text-gray-400">
             Age Limit
@@ -40,7 +40,7 @@ export default function EventBookingCard({ event }) {
           </dd>
         </div>
 
-        {/* === CATEGORY === */}
+  
         <div className="flex items-center justify-between gap-4">
           <dt className="text-xs uppercase tracking-wide text-gray-400">
             Category
@@ -52,7 +52,7 @@ export default function EventBookingCard({ event }) {
         </div>
       </dl>
 
-      {/* === BOOKING BUTTON === */}
+
       <Link
         href={`/booking?eventId=${event.id}`}
         className="

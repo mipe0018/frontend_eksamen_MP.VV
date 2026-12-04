@@ -18,7 +18,6 @@ export default function TableGrid({
   const hasBooking = bookedIds.length > 0;
 
   // === TABLE SELECTION ===
-
   function handleToggleTable(tableId) {
     const id = Number(tableId);
 
@@ -30,8 +29,6 @@ export default function TableGrid({
   }
 
   // === SHARED TABLE CARD ===
-  // Reuse the same table logic on desktop and mobile.
-
   function renderTable(table) {
     const id = Number(table.id);
 
@@ -49,8 +46,6 @@ export default function TableGrid({
   }
 
   // === MOBILE TABLE GROUPS ===
-  // Preserve the original table positions.
-
   const mobileGroups = [
     [1, 2, 6, 7, 11, 12],
     [3, 4, 8, 9, 13, 14],
@@ -59,9 +54,7 @@ export default function TableGrid({
 
   return (
     <section className="w-full min-w-0 pt-12">
-
       {/* === TABLE AVAILABILITY LEGEND === */}
-
       <div className="flex justify-center md:justify-end">
         <div
           className="
@@ -95,8 +88,6 @@ export default function TableGrid({
       </div>
 
       {/* === DESKTOP TABLE GRID === */}
-      {/* Original desktop layout */}
-
       <div
         className="
           hidden
@@ -110,11 +101,8 @@ export default function TableGrid({
       </div>
 
       {/* === MOBILE TABLE GRID === */}
-
       <div className="w-full min-w-0 md:hidden">
-
-        {/* Swipe instructions */}
-
+        {/* === SWIPE INSTRUCTIONS === */}
         <div className="flex items-center justify-center gap-3 pt-8 pb-4">
           <span className="text-gray-400">←</span>
 
@@ -125,8 +113,7 @@ export default function TableGrid({
           <span className="text-gray-400">→</span>
         </div>
 
-        {/* Horizontal swipe container */}
-
+        {/* === SWIPE CONTAINER === */}
         <div
           className="
             flex w-full min-w-0
@@ -145,9 +132,6 @@ export default function TableGrid({
                 px-2
               "
             >
-
-              {/* Two columns per mobile page */}
-
               <div
                 className={`
                   grid
@@ -169,19 +153,16 @@ export default function TableGrid({
                 })}
               </div>
 
-              {/* Page indicator */}
-
+              {/* === PAGE INDICATOR === */}
               <p className="mt-4 text-center text-xs text-gray-400">
                 {index + 1} / {mobileGroups.length}
               </p>
-
             </div>
           ))}
         </div>
       </div>
 
       {/* === SELECTED / BOOKED TABLES === */}
-
       <p className="mt-4 text-center text-sm text-gray-300">
         {hasBooking
           ? "Your booked tables:"
@@ -195,7 +176,6 @@ export default function TableGrid({
               : "None"}
         </span>
       </p>
-
     </section>
   );
 }

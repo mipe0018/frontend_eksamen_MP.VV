@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 
-// === TABLE SELECTION ===
 export default function useBooking(eventId = "") {
   const [selectedTableIds, setSelectedTableIds] = useState([]);
 

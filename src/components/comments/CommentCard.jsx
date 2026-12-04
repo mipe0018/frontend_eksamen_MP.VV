@@ -11,11 +11,9 @@ export default function CommentCard({
   return (
     <article className="flex flex-col gap-4">
 
-      {/* === COMMENT HEADER === */}
 
       <header className="flex items-center justify-between gap-4">
 
-        {/* === NAME AND DATE === */}
 
         <div className="flex flex-wrap items-baseline gap-1">
           <h3 className="font-medium text-white">
@@ -32,7 +30,6 @@ export default function CommentCard({
           </time>
         </div>
 
-        {/* === DELETE COMMENT === */}
 
         {isOwner && (
           <button
@@ -54,7 +51,6 @@ export default function CommentCard({
 
       </header>
 
-      {/* === COMMENT CONTENT === */}
 
       <p
         className="

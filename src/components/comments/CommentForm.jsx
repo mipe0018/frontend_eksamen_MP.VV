@@ -9,12 +9,10 @@ import { useSubmitComment } from "../../hooks/comments/useSubmitComment.js";
 
 export default function CommentForm({ eventId, onCommentCreated }) {
 
-  // === SUBMIT COMMENT HOOK ===
 
   const { submitComment, submitting, error } =
     useSubmitComment(eventId);
 
-  // === FORM VALIDATION ===
 
   const {
     register,
@@ -25,12 +23,10 @@ export default function CommentForm({ eventId, onCommentCreated }) {
     resolver: zodResolver(commentSchema),
   });
 
-  // === HANDLE SUBMIT ===
+
 
   async function onSubmit(data) {
 
-    // Only send name and content to the API.
-    // Email is validated but not submitted.
 
     const commentData = {
       name: data.name,
@@ -45,7 +41,6 @@ export default function CommentForm({ eventId, onCommentCreated }) {
     }
   }
 
-  // === SHARED FIELD STYLING ===
 
   const fieldStyle = `
     w-full
@@ -59,12 +54,10 @@ export default function CommentForm({ eventId, onCommentCreated }) {
     focus:border-primary
   `;
 
-  // === RETURN COMMENT FORM ===
 
   return (
     <section className="w-full text-white">
 
-      {/* === FORM TITLE === */}
 
       <h2 className="mb-8 text-2xl font-bold uppercase">
         Leave a comment
@@ -76,11 +69,9 @@ export default function CommentForm({ eventId, onCommentCreated }) {
         noValidate
       >
 
-        {/* === NAME AND EMAIL ROW === */}
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
 
-          {/* === NAME FIELD === */}
 
           <div className="flex flex-col gap-2">
 
@@ -110,7 +101,6 @@ export default function CommentForm({ eventId, onCommentCreated }) {
 
           </div>
 
-          {/* === EMAIL FIELD === */}
 
           <div className="flex flex-col gap-2">
 
@@ -142,7 +132,6 @@ export default function CommentForm({ eventId, onCommentCreated }) {
 
         </div>
 
-        {/* === COMMENT FIELD === */}
 
         <div className="flex flex-col gap-2">
 
@@ -171,7 +160,6 @@ export default function CommentForm({ eventId, onCommentCreated }) {
 
         </div>
 
-        {/* === SUBMIT ERROR === */}
 
         {error && (
           <p role="alert" className="text-sm text-primary">
@@ -179,7 +167,6 @@ export default function CommentForm({ eventId, onCommentCreated }) {
           </p>
         )}
 
-        {/* === SUBMIT BUTTON === */}
 
         <button
           type="submit"
