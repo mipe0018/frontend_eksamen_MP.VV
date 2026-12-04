@@ -2,7 +2,6 @@
 export const DEMO_STORAGE_KEY = "frontendeksamen-demo-reservations";
 export const DEMO_LAST_BOOKING_KEY = "frontendeksamen-last-demo-booking";
 
-// Flyt kun tidligere data, hvis den nye nøgle endnu ikke findes.
 export function migrateDemoStorage() {
   if (typeof window === "undefined") return;
 

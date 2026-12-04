@@ -5,12 +5,10 @@ import { DEMO_STORAGE_KEY, migrateDemoStorage } from "@/lib/demoStorage";
 
 import { getEventReservations } from "@/lib/bookingApi";
 
-// === DEMO CONFIG ===
 const DEMO_EVENT_ID = "demo-event";
 
 const DEMO_RESERVED_TABLES = [3, 8, 13];
 
-// === DEMO RESERVATIONS ===
 function getDemoReservations() {
   migrateDemoStorage();
   if (typeof window === "undefined") {
@@ -50,7 +48,6 @@ function getDemoReservations() {
   }
 }
 
-// === RESERVATION STATE ===
 export default function useEventReservations(eventId) {
   const [refreshKey, setRefreshKey] = useState(0);
 

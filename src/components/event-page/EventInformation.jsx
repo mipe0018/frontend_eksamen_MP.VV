@@ -1,7 +1,7 @@
 import EventInfoItem from "./EventInfoItem.jsx";
 
 export default function EventInformation({ event }) {
-  // === FORMAT DATE ===
+
   const eventDate = new Date(event.date).toLocaleDateString("en-GB", {
     day: "numeric",
     month: "long",
@@ -9,14 +9,14 @@ export default function EventInformation({ event }) {
     timeZone: "Europe/Copenhagen",
   });
 
-  // === FORMAT TIME ===
+
   const eventTime = new Date(event.date).toLocaleTimeString("en-GB", {
     hour: "2-digit",
     minute: "2-digit",
     timeZone: "Europe/Copenhagen",
   });
 
-  // === FORMAT DOORS OPEN ===
+
   const doorsOpen = new Date(event.doorsOpen).toLocaleTimeString("en-GB", {
     hour: "2-digit",
     minute: "2-digit",

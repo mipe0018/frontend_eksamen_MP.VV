@@ -210,7 +210,6 @@ export default function BookingForm({
       return;
     }
 
-    // Validate 
 
     if (
       Number(data.guests) < 1 ||
@@ -228,7 +227,6 @@ export default function BookingForm({
     const eventDate =
       selectedEvent.doorsOpen ?? selectedEvent.date;
 
-     // 
 
     if (
       !isDemo &&

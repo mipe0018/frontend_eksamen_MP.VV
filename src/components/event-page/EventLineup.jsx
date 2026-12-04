@@ -1,5 +1,5 @@
 export default function EventLineup({ lineup }) {
-  // Viser kun sektionen, hvis der findes artister.
+
   if (!lineup?.length) {
     return null;
   }

@@ -1,6 +1,5 @@
 import Image from "next/image";
 
-// === EVENT IMAGE ===
 
 export default function EventImage({ event, baseUrl }) {
 

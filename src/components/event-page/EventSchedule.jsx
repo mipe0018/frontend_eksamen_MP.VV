@@ -1,5 +1,5 @@
 export default function EventSchedule({ schedule }) {
-  // Viser kun sektionen, hvis der findes et program.
+
   if (!schedule?.length) {
     return null;
   }
