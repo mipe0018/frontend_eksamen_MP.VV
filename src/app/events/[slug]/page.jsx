@@ -12,10 +12,9 @@ const baseUrl =
 
 // === EVENT DETAILS PAGE ===
 export default async function EventDetails({ params }) {
-  const { id } = await params;
+  const { slug } = await params;
 
-  // === FETCH EVENT DATA ===
-  const response = await fetch(`${baseUrl}/events/${id}`, {
+  const response = await fetch(`${baseUrl}/events/${slug}`, {
     cache: "no-store",
   });
 
@@ -35,7 +34,6 @@ export default async function EventDetails({ params }) {
 
         <EventInformation event={event} />
 
-        {/* === EVENT PROGRAM AND BOOKING === */}
         <section
           aria-label="Event program and booking"
           className="
