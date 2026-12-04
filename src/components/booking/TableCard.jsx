@@ -10,12 +10,10 @@ export default function TableCard({
   onToggle,
 }) {
   // === TABLE AVAILABILITY ===
-
   const isDisabled =
     disabled || isOccupied || isBookedByUser;
 
   // === TABLE STATUS ===
-
   const status = isBookedByUser
     ? "Your Booking"
     : isOccupied
@@ -25,7 +23,6 @@ export default function TableCard({
         : "Available";
 
   // === CARD STYLING ===
-
   const cardStyle = isBookedByUser
     ? "cursor-default opacity-100"
     : isOccupied
@@ -35,8 +32,6 @@ export default function TableCard({
         : "cursor-pointer md:hover:scale-105";
 
   // === IMAGE STYLING ===
-  // Lyserød markering omkring det valgte bord.
-
   const imageStyle = isBookedByUser
     ? "scale-[1.03] ring-2 ring-gray-400"
     : isSelected && !isDisabled
@@ -44,7 +39,6 @@ export default function TableCard({
       : "";
 
   // === STATUS COLOR ===
-
   const statusColor =
     isBookedByUser || isOccupied
       ? "text-gray-400"
@@ -77,9 +71,7 @@ export default function TableCard({
         ${cardStyle}
       `}
     >
-
       {/* === TABLE IMAGE === */}
-
       <div
         className={`
           relative w-full rounded-lg
@@ -95,7 +87,6 @@ export default function TableCard({
         />
 
         {/* === TABLE NUMBER === */}
-
         <span
           className="
             pointer-events-none absolute inset-0
@@ -109,7 +100,6 @@ export default function TableCard({
       </div>
 
       {/* === TABLE STATUS === */}
-
       <span
         className={`
           text-xs font-medium
@@ -119,7 +109,6 @@ export default function TableCard({
       >
         {status}
       </span>
-
     </button>
   );
 }

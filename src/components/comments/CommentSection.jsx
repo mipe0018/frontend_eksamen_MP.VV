@@ -10,15 +10,11 @@ import CommentList from "./CommentList.jsx";
 import CommentForm from "./CommentForm.jsx";
 
 // === COMMENT SECTION ===
-
 export default function CommentSection({ eventId }) {
-
   // === NEW COMMENT ANIMATION ===
-
   const [newCommentId, setNewCommentId] = useState(null);
 
   // === EVENT COMMENTS ===
-
   const {
     comments,
     loading,
@@ -28,7 +24,6 @@ export default function CommentSection({ eventId }) {
   } = useEventComments(eventId);
 
   // === COMMENT OWNERSHIP ===
-
   const {
     saveOwnership,
     removeOwnership,
@@ -36,7 +31,6 @@ export default function CommentSection({ eventId }) {
   } = useCommentOwnership();
 
   // === DELETE COMMENT ===
-
   const {
     removeComment,
     deleting,
@@ -44,10 +38,7 @@ export default function CommentSection({ eventId }) {
   } = useDeleteComment();
 
   // === HANDLE CREATED COMMENT ===
-
   function handleCommentCreated(newComment) {
-
-    // Register the new comment for animation.
     setNewCommentId(newComment.id);
 
     addComment(newComment);
@@ -55,7 +46,6 @@ export default function CommentSection({ eventId }) {
   }
 
   // === HANDLE DELETE COMMENT ===
-
   async function handleDeleteComment(commentId) {
     if (!isOwner(commentId)) {
       return;
@@ -78,7 +68,6 @@ export default function CommentSection({ eventId }) {
   }
 
   // === LOADING STATE ===
-
   if (loading) {
     return (
       <p className="py-6 text-white/50">
@@ -88,7 +77,6 @@ export default function CommentSection({ eventId }) {
   }
 
   // === ERROR STATE ===
-
   if (error) {
     return (
       <p role="alert" className="py-6 text-primary">
@@ -98,7 +86,6 @@ export default function CommentSection({ eventId }) {
   }
 
   // === RETURN COMMENT SECTION ===
-
   return (
     <section
       className="
@@ -108,9 +95,7 @@ export default function CommentSection({ eventId }) {
         text-white
       "
     >
-
       {/* === SECTION HEADER === */}
-
       <header className="flex flex-col gap-3">
         <h2 className="text-2xl font-bold uppercase">
           Comments ({comments.length})
@@ -123,7 +108,6 @@ export default function CommentSection({ eventId }) {
       </header>
 
       {/* === COMMENT LIST === */}
-
       <CommentList
         comments={comments}
         newCommentId={newCommentId}
@@ -133,7 +117,6 @@ export default function CommentSection({ eventId }) {
       />
 
       {/* === DELETE ERROR === */}
-
       {deleteError && (
         <p role="alert" className="text-primary">
           {deleteError}
@@ -141,14 +124,12 @@ export default function CommentSection({ eventId }) {
       )}
 
       {/* === COMMENT FORM === */}
-
       <div className="border-t border-white/10 pt-8">
         <CommentForm
           eventId={eventId}
           onCommentCreated={handleCommentCreated}
         />
       </div>
-
     </section>
   );
 }
