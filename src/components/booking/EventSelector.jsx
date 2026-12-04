@@ -1,6 +1,6 @@
 "use client";
 
-// === EVENT SELECTOR ===
+
 export default function EventSelector({
   events = [],
   selectedEventId = "",

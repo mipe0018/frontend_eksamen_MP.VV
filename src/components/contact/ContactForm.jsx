@@ -7,12 +7,12 @@ import { contactSchema } from "../../lib/validations/contactSchema";
 
 const API_URL = "https://backend-eksamen-mp-vv.onrender.com";
 
-// === CONTACT FORM ===
+
 export default function ContactForm() {
-  // === FORM STATUS ===
+
   const [status, setStatus] = useState("idle");
 
-  // === FORM VALIDATION ===
+
   const {
     register,
     handleSubmit,
@@ -27,7 +27,7 @@ export default function ContactForm() {
     },
   });
 
-  // === HANDLE FORM SUBMISSION ===
+
   async function onSubmit(data) {
     setStatus("idle");
 
@@ -55,7 +55,7 @@ export default function ContactForm() {
     }
   }
 
-  // === RETURN CONTACT FORM ===
+
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
@@ -66,7 +66,7 @@ export default function ContactForm() {
         Get in Touch
       </h2>
 
-      {/* === NAME === */}
+  
       <div className="flex flex-col gap-2">
         <label htmlFor="name" className="font-medium uppercase">
           Name
@@ -87,7 +87,7 @@ export default function ContactForm() {
         )}
       </div>
 
-      {/* === EMAIL === */}
+
       <div className="flex flex-col gap-2">
         <label htmlFor="email" className="font-medium uppercase">
           Email
@@ -108,7 +108,7 @@ export default function ContactForm() {
         )}
       </div>
 
-      {/* === MESSAGE === */}
+   
       <div className="flex flex-col gap-2">
         <label htmlFor="content" className="font-medium uppercase">
           Message
@@ -128,7 +128,7 @@ export default function ContactForm() {
         )}
       </div>
 
-      {/* === SUBMIT BUTTON === */}
+
       <div className="flex w-full justify-end">
         <button
           type="submit"
@@ -139,7 +139,7 @@ export default function ContactForm() {
         </button>
       </div>
 
-      {/* === STATUS MESSAGES === */}
+
       <div role="status" aria-live="polite">
         {status === "success" && (
           <p className="text-green-400">

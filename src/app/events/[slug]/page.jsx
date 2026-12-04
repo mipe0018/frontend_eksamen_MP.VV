@@ -10,7 +10,7 @@ import EventAbout from "../../../components/event-page/EventAbout.jsx";
 const baseUrl =
   "https://backend-eksamen-mp-vv.onrender.com";
 
-// === EVENT DETAILS PAGE ===
+
 export default async function EventDetails({ params }) {
   const { slug } = await params;
 
@@ -24,7 +24,7 @@ export default async function EventDetails({ params }) {
 
   const event = await response.json();
 
-  // === PAGE ===
+
   return (
     <main>
       <PageHero title={event.title} showLine />

@@ -3,7 +3,7 @@
 import { tables } from "@/data/tables";
 import TableCard from "./TableCard.jsx";
 
-// === TABLE GRID ===
+
 export default function TableGrid({
   selectedTableIds = [],
   occupiedTableIds = [],
@@ -17,7 +17,7 @@ export default function TableGrid({
 
   const hasBooking = bookedIds.length > 0;
 
-  // === TABLE SELECTION ===
+
   function handleToggleTable(tableId) {
     const id = Number(tableId);
 
@@ -28,7 +28,7 @@ export default function TableGrid({
     onToggleTable?.(tableId);
   }
 
-  // === SHARED TABLE CARD ===
+
   function renderTable(table) {
     const id = Number(table.id);
 
@@ -45,7 +45,7 @@ export default function TableGrid({
     );
   }
 
-  // === MOBILE TABLE GROUPS ===
+
   const mobileGroups = [
     [1, 2, 6, 7, 11, 12],
     [3, 4, 8, 9, 13, 14],
@@ -87,7 +87,7 @@ export default function TableGrid({
         </div>
       </div>
 
-      {/* === DESKTOP TABLE GRID === */}
+     
       <div
         className="
           hidden
@@ -100,7 +100,7 @@ export default function TableGrid({
         {tables.map(renderTable)}
       </div>
 
-      {/* === MOBILE TABLE GRID === */}
+
       <div className="w-full min-w-0 md:hidden">
         {/* === SWIPE INSTRUCTIONS === */}
         <div className="flex items-center justify-center gap-3 pt-8 pb-4">
@@ -113,7 +113,7 @@ export default function TableGrid({
           <span className="text-gray-400">→</span>
         </div>
 
-        {/* === SWIPE CONTAINER === */}
+        
         <div
           className="
             flex w-full min-w-0
@@ -153,7 +153,7 @@ export default function TableGrid({
                 })}
               </div>
 
-              {/* === PAGE INDICATOR === */}
+             
               <p className="mt-4 text-center text-xs text-gray-400">
                 {index + 1} / {mobileGroups.length}
               </p>
@@ -162,7 +162,7 @@ export default function TableGrid({
         </div>
       </div>
 
-      {/* === SELECTED / BOOKED TABLES === */}
+   
       <p className="mt-4 text-center text-sm text-gray-300">
         {hasBooking
           ? "Your booked tables:"

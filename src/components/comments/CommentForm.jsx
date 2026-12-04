@@ -5,7 +5,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { commentSchema } from "../../lib/validations/commentSchema.js";
 import { useSubmitComment } from "../../hooks/comments/useSubmitComment.js";
 
-// === COMMENT FORM ===
+
 
 export default function CommentForm({ eventId, onCommentCreated }) {
 

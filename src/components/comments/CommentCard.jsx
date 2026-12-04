@@ -1,6 +1,6 @@
 import { Trash2 } from "lucide-react";
 
-// === COMMENT CARD ===
+
 
 export default function CommentCard({
   comment,

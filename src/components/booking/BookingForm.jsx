@@ -20,7 +20,7 @@ import { tables } from "@/data/tables";
 
 const DEMO_RESERVED_TABLES = [3, 8, 13];
 
-// === DEMO RESERVATIONS ===
+
 
 function getDemoReservations() {
   migrateDemoStorage();
@@ -38,7 +38,7 @@ function getDemoReservations() {
   return reservations;
 }
 
-// === SAVE DEMO BOOKING ===
+
 
 function saveDemoBooking({
   selectedEvent,
@@ -107,7 +107,7 @@ function saveDemoBooking({
   };
 }
 
-// === BOOKING FORM ===
+
 
 export default function BookingForm({
   selectedEvent,
@@ -121,8 +121,7 @@ export default function BookingForm({
 
   const isDemo = selectedEvent?.isDemo === true;
 
-  // === FORM VALIDATION ===
-
+ 
   const {
     register,
     handleSubmit,
@@ -142,7 +141,7 @@ export default function BookingForm({
     },
   });
 
-  // === SHARED INPUT STYLING ===
+ 
 
   const inputClass = `
     w-full min-w-0
@@ -158,7 +157,7 @@ export default function BookingForm({
     disabled:opacity-50
   `;
 
-  // === SELECTED TABLES ===   // Validate 
+
 
   const selectedTables = tables.filter((table) =>
     selectedTableIds.some(
@@ -190,7 +189,7 @@ export default function BookingForm({
     selectedTables.length === selectedTableIds.length &&
     !hasOccupiedTable;
 
-  // === SUBMIT BOOKING ===
+
 
   async function onSubmit(data) {
     setStatus("idle");
@@ -248,7 +247,7 @@ export default function BookingForm({
     try {
       let reservation;
 
-      // === DEMO BOOKING ===
+
 
       if (isDemo) {
         reservation = saveDemoBooking({
@@ -260,7 +259,7 @@ export default function BookingForm({
 
       } else {
 
-        // === REAL BOOKING ===
+   
 
         const currentReservations =
           await getEventReservations(selectedEvent.id);
@@ -309,7 +308,7 @@ export default function BookingForm({
     }
   }
 
-  // === FORM UI ===
+
 
 return (
   <form

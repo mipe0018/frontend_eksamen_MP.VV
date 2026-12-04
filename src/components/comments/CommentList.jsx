@@ -1,6 +1,6 @@
 import CommentCard from "./CommentCard.jsx";
 
-// === COMMENT LIST ===
+
 export default function CommentList({
   comments,
   newCommentId,
@@ -8,7 +8,7 @@ export default function CommentList({
   onDelete,
   deleting,
 }) {
-  // === EMPTY STATE ===
+
   if (comments.length === 0) {
     return (
       <p className="text-sm text-white/60">
@@ -17,7 +17,7 @@ export default function CommentList({
     );
   }
 
-  // === COMMENT LIST ===
+
   return (
     <ul className="flex flex-col gap-10">
       {comments.map((comment) => (

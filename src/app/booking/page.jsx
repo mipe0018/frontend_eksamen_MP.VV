@@ -1,7 +1,7 @@
 ﻿import PageHero from "../../components/global/PageHero.jsx";
 import BookingContent from "../../components/booking/BookingContent.jsx";
 
-// === BOOKING PAGE ===
+
 export default function BookTable() {
   return (
     <main>

@@ -2,7 +2,7 @@
 import PageHero from "../../components/global/PageHero.jsx";
 import ContactForm from "../../components/contact/ContactForm.jsx";
 
-  // === CONTACT-PAGE-CONTENT ===
+
 export default function Contact() {
   return (
     <main>

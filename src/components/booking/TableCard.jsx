@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-// === TABLE CARD ===
+
 export default function TableCard({
   table,
   isSelected = false,
@@ -9,11 +9,11 @@ export default function TableCard({
   disabled = false,
   onToggle,
 }) {
-  // === TABLE AVAILABILITY ===
+
   const isDisabled =
     disabled || isOccupied || isBookedByUser;
 
-  // === TABLE STATUS ===
+
   const status = isBookedByUser
     ? "Your Booking"
     : isOccupied
@@ -22,7 +22,7 @@ export default function TableCard({
         ? "Selected"
         : "Available";
 
-  // === CARD STYLING ===
+ 
   const cardStyle = isBookedByUser
     ? "cursor-default opacity-100"
     : isOccupied
@@ -31,14 +31,14 @@ export default function TableCard({
         ? "cursor-not-allowed"
         : "cursor-pointer md:hover:scale-105";
 
-  // === IMAGE STYLING ===
+
   const imageStyle = isBookedByUser
     ? "scale-[1.03] ring-2 ring-gray-400"
     : isSelected && !isDisabled
       ? "scale-[1.03] ring-2 ring-[oklch(65%_0.24_9)]"
       : "";
 
-  // === STATUS COLOR ===
+ 
   const statusColor =
     isBookedByUser || isOccupied
       ? "text-gray-400"
@@ -86,7 +86,7 @@ export default function TableCard({
           className="h-auto w-full"
         />
 
-        {/* === TABLE NUMBER === */}
+   
         <span
           className="
             pointer-events-none absolute inset-0
@@ -99,7 +99,7 @@ export default function TableCard({
         </span>
       </div>
 
-      {/* === TABLE STATUS === */}
+
       <span
         className={`
           text-xs font-medium

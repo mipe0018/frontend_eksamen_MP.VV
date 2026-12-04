@@ -1,6 +1,6 @@
 "use client";
 
-// === IMPORTS ===
+
 import { useEffect, useState } from "react";
 
 import Link from "next/link";
@@ -10,7 +10,7 @@ import { usePathname } from "next/navigation";
 import logo from "../../assets/header/Logo.webp";
 import bottomLine from "../../assets/header/bottom_line2.webp";
 
-// === NAVIGATION LINKS ===
+
 const links = [
   { name: "Home", href: "/" },
   { name: "Events", href: "/events" },
@@ -18,12 +18,12 @@ const links = [
   { name: "Contact Us", href: "/contact" },
 ];
 
-// === HEADER COMPONENT ===
+
 export default function Header({ home = false }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
-  // === MOBILE MENU FUNCTIONALITY ===
+
   useEffect(() => {
     if (!open) return;
 
@@ -44,15 +44,15 @@ export default function Header({ home = false }) {
     };
   }, [open]);
 
-  // === HIDE GLOBAL HEADER ON HOMEPAGE ===
+
   if (pathname === "/" && !home) {
     return null;
   }
 
-  // === RETURN HEADER ===
+
   return (
     <header className="relative w-full border-y border-[var(--color-primary)] bg-black text-white">
-      {/* === DECORATIVE CORNERS === */}
+   
       <span
         aria-hidden="true"
         className="pointer-events-none absolute top-0 left-0 h-10 w-10 bg-[var(--color-primary)] [clip-path:polygon(0_0,100%_0,0_100%)]"
@@ -63,12 +63,12 @@ export default function Header({ home = false }) {
         className="pointer-events-none absolute right-0 bottom-0 h-10 w-10 bg-[var(--color-primary)] [clip-path:polygon(100%_0,100%_100%,0_100%)]"
       />
 
-      {/* === HEADER NAVIGATION === */}
+   
       <nav
         aria-label="Main navigation"
         className="container-content relative z-10 flex items-center justify-between gap-8 py-5 max-[700px]:px-10"
       >
-        {/* === LOGO === */}
+       
         <Link
           href="/"
           aria-label="Go to homepage"
@@ -82,7 +82,7 @@ export default function Header({ home = false }) {
           />
         </Link>
 
-        {/* === DESKTOP NAVIGATION === */}
+       
         <ul className="ml-auto flex items-center gap-8 max-[700px]:hidden">
           {links.map((link) => (
             <li key={link.href}>
@@ -103,7 +103,7 @@ export default function Header({ home = false }) {
           ))}
         </ul>
 
-        {/* === BURGER BUTTON === */}
+     
         <button
           type="button"
           className="ml-auto hidden cursor-pointer text-3xl leading-none max-[700px]:block"
@@ -116,14 +116,14 @@ export default function Header({ home = false }) {
         </button>
       </nav>
 
-      {/* === MOBILE MENU === */}
+   
       {open && (
         <aside
           id="mobile-menu"
           aria-label="Mobile menu"
           className="fixed inset-0 z-50 flex flex-col bg-black/50 text-white backdrop-blur-sm min-[701px]:hidden"
         >
-          {/* === CLOSE BUTTON === */}
+    
           <button
             type="button"
             aria-label="Close menu"
@@ -133,7 +133,7 @@ export default function Header({ home = false }) {
             ×
           </button>
 
-          {/* === MOBILE NAVIGATION === */}
+     
           <nav
             aria-label="Mobile navigation"
             className="flex flex-1 items-center justify-center"

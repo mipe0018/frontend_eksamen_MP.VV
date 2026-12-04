@@ -1,13 +1,5 @@
-/* ========================================
-   GLOBAL CSS
-======================================== */
-
 @import url("https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap");
 @import "tailwindcss";
-
-/* ========================================
-   RESET
-======================================== */
 
 *,
 *::before,
@@ -29,19 +21,11 @@ a {
   text-decoration: none;
 }
 
-/* ========================================
-   1. COLOR PALETTE
-======================================== */
-
 @theme {
   --color-primary: oklch(65% 0.24 9);
   --color-white: oklch(100% 0 0);
   --color-black: oklch(0% 0 0);
 }
-
-/* ========================================
-   2. TYPOGRAPHY
-======================================== */
 
 body {
   font-family: "Ubuntu", sans-serif;
@@ -53,10 +37,6 @@ body {
   font-weight: 700;
   text-transform: uppercase;
 }
-
-/* ========================================
-   3. LAYOUT
-======================================== */
 
 #root {
   width: 100%;
@@ -72,10 +52,6 @@ body {
   margin-inline: auto;
 }
 
-/* ========================================
-   4. RESPONSIVE
-======================================== */
-
 @media (max-width: 1024px) {
   .container-content {
     width: 90%;
@@ -88,11 +64,6 @@ body {
   }
 }
 
-/* ========================================
-   TABLE GRID
-======================================== */
-
-/* Desktop */
 .table-grid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -102,7 +73,6 @@ body {
   min-width: 0;
 }
 
-/* Mobile */
 @media (max-width: 799px) {
   .table-grid {
     grid-template-columns: repeat(5, calc((100% - 1rem) / 2));
@@ -125,10 +95,6 @@ body {
   }
 }
 
-/* ========================================
-   IMAGE REVEAL ANIMATION
-======================================== */
-
 @keyframes image-reveal {
   from {
     opacity: 0.2;
@@ -148,9 +114,6 @@ body {
     animation: none;
   }
 }
-/* ========================================
-   COMMENT REVEAL ANIMATION
-======================================== */
 
 @keyframes comment-reveal {
   from {

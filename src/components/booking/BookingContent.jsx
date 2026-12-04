@@ -29,7 +29,7 @@ function getServerSnapshot() {
   return false;
 }
 
-// === DEMO EVENT ===
+
 function createDemoEvent() {
   const date = new Date();
 
@@ -45,7 +45,7 @@ function createDemoEvent() {
   };
 }
 
-// === EVENT AVAILABILITY ===
+
 function isEventBookable(event) {
   if (!event) return false;
 
@@ -72,7 +72,7 @@ function normalizeTableIds(value) {
     .filter((id) => Number.isInteger(id) && id > 0);
 }
 
-// === RESTORE BOOKING ===
+
 function getLastDemoBooking() {
   migrateDemoStorage();
   if (typeof window === "undefined") return null;
@@ -120,7 +120,7 @@ function getLastDemoBooking() {
   }
 }
 
-// === CANCEL BOOKING ===
+
 function cancelDemoBooking(bookingId) {
   migrateDemoStorage();
   const stored = localStorage.getItem(DEMO_STORAGE_KEY);
@@ -148,7 +148,7 @@ function cancelDemoBooking(bookingId) {
   }
 }
 
-// === BOOKING TABLES ===
+
 function BookingTables({ eventId, selectedEvent }) {
 
   const isClient = useSyncExternalStore(
@@ -225,7 +225,7 @@ function BookingTables({ eventId, selectedEvent }) {
     Boolean(error) ||
     Boolean(activeReservation);
 
-  // === BOOKING SUCCESS ===
+
   function handleBookingSuccess(reservation) {
     const newlyBookedTableIds = [...selectedTableIds];
 
@@ -435,7 +435,7 @@ function BookingTables({ eventId, selectedEvent }) {
   );
 }
 
-// === EVENT SELECTION ===
+
 function BookingContentInner() {
   const router = useRouter();
   const searchParams = useSearchParams();
